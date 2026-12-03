@@ -99,40 +99,126 @@ export const DURATION_LABELS: Record<DurationType, string> = {
   '2h': '여유롭게 2시간 이상',
 };
 
-export const COMPANION_COURSE_COPY: Record<
-  CompanionType,
-  {
-    titleLines: [string, string];
-    desc: string;
-    routeOrder: ZoneId[];
-    initialZone: ZoneId;
-  }
-> = {
+export interface RecommendedCoursePlan {
+  titleLines: [string, string];
+  desc: string;
+  routeOrder: ZoneId[];
+  initialZone: ZoneId;
+  svgPath: string;
+}
+
+export const COURSE_PLANS: Record<CompanionType, Record<DurationType, RecommendedCoursePlan>> = {
   family: {
-    titleLines: ['아이와 함께 즐기는', '동물원 추천 코스'],
-    desc: '입구와 웰컴센터에서 출발해 그린밸리, 블루밸리, 레드밸리와 동물의 왕국을 둘러보세요.',
-    routeOrder: ['green', 'blue', 'red', 'kingdom'],
-    initialZone: 'green',
+    '30m': {
+      titleLines: ['아이와 가볍게 걷는', '놀이터·호수 30분 코스'],
+      desc: '웰컴센터에서 출발해 동물의 왕국 놀이터와 중앙 호수를 가볍게 둘러보는 유모차 평지 코스예요.',
+      routeOrder: ['welcome', 'kingdom'],
+      initialZone: 'kingdom',
+      svgPath: 'M195 402 L195 326 C158 318, 128 286, 114 242 C104 210, 124 190, 178 190',
+    },
+    '1h': {
+      titleLines: ['아이와 함께 즐기는', '동물원·놀이터 1시간 코스'],
+      desc: '웰컴센터에서 그린밸리 초식동물과 블루밸리를 보고 동물의 왕국으로 이어지는 대표 가족 코스예요.',
+      routeOrder: ['green', 'blue', 'kingdom'],
+      initialZone: 'green',
+      svgPath:
+        'M195 402 L195 326 C248 324, 282 294, 288 242 C292 204, 290 176, 272 146 C254 124, 228 114, 195 112 C156 116, 126 150, 108 198',
+    },
+    '2h': {
+      titleLines: ['온 가족이 다 둘러보는', '대구대공원 2시간 풀코스'],
+      desc: '웰컴센터부터 휴레스트존, 그린·블루·레드밸리 동물원과 동물의 왕국까지 여유롭게 완주하는 코스예요.',
+      routeOrder: ['welcome', 'hurest', 'green', 'blue', 'red', 'kingdom'],
+      initialZone: 'green',
+      svgPath:
+        'M195 402 L195 326 C248 324, 282 294, 288 242 C292 204, 290 176, 272 146 C254 124, 232 114, 195 112 C164 112, 146 124, 128 118 C110 110, 96 102, 88 122 C82 148, 86 184, 98 220 C114 270, 148 312, 195 326',
+    },
   },
   friends: {
-    titleLines: ['함께 사진 찍기 좋은', '호수·밸리 산책 코스'],
-    desc: '중앙 호수 풍경을 지나 그린밸리, 블루밸리, 레드밸리까지 이어지는 대표 산책로예요.',
-    routeOrder: ['green', 'blue', 'red'],
-    initialZone: 'green',
+    '30m': {
+      titleLines: ['둘이서 가볍게 걷는', '중앙 호수 30분 산책'],
+      desc: '웰컴센터에서 휴레스트존 숲길과 중앙 호수 데크를 따라 가볍게 사진 남기기 좋은 30분 코스예요.',
+      routeOrder: ['welcome', 'hurest'],
+      initialZone: 'hurest',
+      svgPath: 'M195 402 L195 326 C246 322, 278 292, 286 242 C290 212, 256 188, 205 186',
+    },
+    '1h': {
+      titleLines: ['함께 사진 찍기 좋은', '호수·밸리 1시간 코스'],
+      desc: '중앙 호수 풍경을 지나 그린밸리, 블루밸리, 레드밸리까지 이어지는 대표 산책로예요.',
+      routeOrder: ['green', 'blue', 'red'],
+      initialZone: 'green',
+      svgPath:
+        'M195 402 L195 326 C248 324, 282 294, 288 242 C292 204, 290 176, 272 146 C254 124, 232 114, 195 112 C164 112, 146 124, 128 118 C116 112, 108 106, 98 100',
+    },
+    '2h': {
+      titleLines: ['하루 종일 여유로운', '전 구역 데이트 풀코스'],
+      desc: '휴레스트존에서 시작해 그린·블루·레드밸리와 동물의 왕국, 호수 둘레길까지 한 바퀴 도는 풀코스예요.',
+      routeOrder: ['hurest', 'green', 'blue', 'red', 'kingdom'],
+      initialZone: 'hurest',
+      svgPath:
+        'M195 402 L195 326 C248 324, 282 294, 288 242 C292 204, 290 176, 272 146 C254 124, 232 114, 195 112 C164 112, 146 124, 128 118 C110 110, 96 102, 88 122 C82 148, 86 184, 98 220 C114 270, 148 312, 195 326',
+    },
   },
   pet: {
-    titleLines: ['반려동물과 걷기 좋은', '테마파크 힐링 코스'],
-    desc: '반려동물 테마파크에서 출발해 웰컴센터와 중앙 호수 주변 숲길을 편안하게 걸어보세요.',
-    routeOrder: ['pet', 'hurest', 'welcome'],
-    initialZone: 'pet',
+    '30m': {
+      titleLines: ['반려견과 가볍게 뛰는', '테마파크 30분 코스'],
+      desc: '입구와 웰컴센터에서 바로 왼쪽 반려동물 테마파크 잔디 마당을 중심으로 가볍게 즐기는 코스예요.',
+      routeOrder: ['pet', 'welcome'],
+      initialZone: 'pet',
+      svgPath: 'M195 402 L195 336 C162 334, 130 326, 96 312',
+    },
+    '1h': {
+      titleLines: ['반려동물과 걷기 좋은', '테마파크·숲길 1시간 코스'],
+      desc: '반려동물 테마파크에서 신나게 놀고 웰컴센터와 휴레스트존 숲길까지 편안하게 걷는 코스예요.',
+      routeOrder: ['pet', 'welcome', 'hurest'],
+      initialZone: 'pet',
+      svgPath:
+        'M195 402 L195 336 C162 334, 130 326, 96 312 C132 326, 166 330, 195 326 C248 324, 280 294, 288 242',
+    },
+    '2h': {
+      titleLines: ['반려견과 호수까지 도는', '산책길 2시간 풀코스'],
+      desc: '반려동물 테마파크를 지나 동물의 왕국 외곽길, 중앙 호수 주변 숲길과 휴레스트존을 크게 도는 풀코스예요.',
+      routeOrder: ['pet', 'kingdom', 'hurest', 'welcome'],
+      initialZone: 'pet',
+      svgPath:
+        'M195 402 L195 336 C162 334, 130 326, 96 312 C86 270, 92 228, 112 192 C142 152, 186 140, 232 162 C270 184, 290 220, 284 258 C276 298, 242 324, 195 326',
+    },
   },
   alone: {
-    titleLines: ['혼자서 여유롭게 걷는', '숲속 휴레스트 코스'],
-    desc: '웰컴센터를 지나 휴레스트존과 그린밸리, 블루밸리를 천천히 산책하는 힐링 코스예요.',
-    routeOrder: ['hurest', 'green', 'blue'],
-    initialZone: 'hurest',
+    '30m': {
+      titleLines: ['혼자 조용히 쉬어가는', '휴레스트존 30분 산책'],
+      desc: '웰컴센터를 지나 소나무 그늘이 우거진 휴레스트존 맨발 황톳길을 가볍게 걷는 30분 힐링 코스예요.',
+      routeOrder: ['hurest', 'welcome'],
+      initialZone: 'hurest',
+      svgPath: 'M195 402 L195 326 C248 324, 280 294, 288 242',
+    },
+    '1h': {
+      titleLines: ['혼자서 여유롭게 걷는', '숲속·호수 1시간 코스'],
+      desc: '웰컴센터를 지나 휴레스트존과 그린밸리, 블루밸리 수변 데크를 천천히 산책하는 1시간 코스예요.',
+      routeOrder: ['hurest', 'green', 'blue'],
+      initialZone: 'hurest',
+      svgPath:
+        'M195 402 L195 326 C248 324, 282 294, 288 242 C292 204, 290 176, 272 146 C254 124, 228 114, 195 112',
+    },
+    '2h': {
+      titleLines: ['사색하며 온전히 걷는', '공원 전체 2시간 풀코스'],
+      desc: '휴레스트존에서 시작해 그린·블루·레드밸리와 중앙 호수 둘레길까지 천천히 완주하는 사색 풀코스예요.',
+      routeOrder: ['hurest', 'green', 'blue', 'red', 'kingdom'],
+      initialZone: 'hurest',
+      svgPath:
+        'M195 402 L195 326 C248 324, 282 294, 288 242 C292 204, 290 176, 272 146 C254 124, 232 114, 195 112 C164 112, 146 124, 128 118 C110 110, 96 102, 88 122 C82 148, 86 184, 98 220 C114 270, 148 312, 195 326',
+    },
   },
 };
+
+export function getRecommendedCourse(
+  companion: CompanionType,
+  duration: DurationType
+): RecommendedCoursePlan {
+  return (
+    COURSE_PLANS[companion]?.[duration] ??
+    COURSE_PLANS.family['1h']
+  );
+}
 
 export interface ZoneScheduleItem {
   title: string;

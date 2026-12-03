@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  COMPANION_COURSE_COPY,
   CompanionType,
   DurationType,
+  getRecommendedCourse,
   ScreenId,
   STAMP_ZONES,
   StampZone,
@@ -75,7 +75,7 @@ export default function App() {
   const [selectedZone, setSelectedZone] = useState<ZoneId>('green');
   const [isGuiding, setIsGuiding] = useState(false);
   const [collectedStamps, setCollectedStamps] = useState<StampZone['id'][]>(() =>
-    readStorage<StampZone['id'][]>('dgp_stamps', ['welcome', 'green'])
+    readStorage<StampZone['id'][]>('dgp_stamps_v2', [])
   );
 
   const speakPrompt = useCallback((text: string) => {
@@ -136,7 +136,7 @@ export default function App() {
   };
 
   const handleStartFromRecommendation = () => {
-    const recommendedZone = COMPANION_COURSE_COPY[companion]?.initialZone ?? 'green';
+    const recommendedZone = getRecommendedCourse(companion, duration).initialZone;
     setSelectedZone(recommendedZone);
     setIsGuiding(false);
     stopSpeech();
@@ -179,9 +179,10 @@ export default function App() {
 
   const handleCollectStamp = (stampId: StampZone['id']) => {
     setCollectedStamps((prev) => {
-      if (prev.includes(stampId)) return prev;
-      const next = [...prev, stampId];
-      writeStorage('dgp_stamps', next);
+      const next = prev.includes(stampId)
+        ? prev.filter((id) => id !== stampId)
+        : [...prev, stampId];
+      writeStorage('dgp_stamps_v2', next);
       return next;
     });
   };
@@ -191,7 +192,7 @@ export default function App() {
       const nextZone = STAMP_ZONES.find((z) => !prev.includes(z.id));
       if (!nextZone) return prev;
       const next = [...prev, nextZone.id];
-      writeStorage('dgp_stamps', next);
+      writeStorage('dgp_stamps_v2', next);
       return next;
     });
   };
@@ -236,6 +237,7 @@ export default function App() {
         {route.screen === 'park-map' && (
           <ParkMapScreen
             companion={companion}
+            duration={duration}
             selectedZone={selectedZone}
             isGuiding={isGuiding}
             onSelectZone={handleSelectZoneOnMap}

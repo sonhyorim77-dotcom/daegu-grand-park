@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { ParkMapCanvas } from '../components/ParkMapCanvas';
 import {
-  COMPANION_COURSE_COPY,
   CompanionType,
   DAEGU_EMBLEM_URL,
+  DurationType,
   FilterCategory,
+  getRecommendedCourse,
   ZoneId,
   ZONES,
 } from '../data/parkData';
 
 interface ParkMapScreenProps {
   companion: CompanionType;
+  duration: DurationType;
   selectedZone: ZoneId;
   isGuiding: boolean;
   onSelectZone: (zone: ZoneId) => void;
@@ -30,6 +32,7 @@ const FILTER_OPTIONS: { id: FilterCategory; label: string }[] = [
 
 export const ParkMapScreen: React.FC<ParkMapScreenProps> = ({
   companion,
+  duration,
   selectedZone,
   isGuiding,
   onSelectZone,
@@ -43,7 +46,8 @@ export const ParkMapScreen: React.FC<ParkMapScreenProps> = ({
   const [emblemError, setEmblemError] = useState(false);
 
   const currentZone = ZONES[selectedZone] || ZONES.green;
-  const routeOrder = COMPANION_COURSE_COPY[companion]?.routeOrder ?? ['green', 'blue', 'red'];
+  const course = getRecommendedCourse(companion, duration);
+  const routeOrder = course.routeOrder;
 
   const handleNextStop = () => {
     const idx = routeOrder.indexOf(selectedZone);
@@ -128,6 +132,7 @@ export const ParkMapScreen: React.FC<ParkMapScreenProps> = ({
         selectedZone={selectedZone}
         activeFilter={activeFilter}
         isGuiding={isGuiding}
+        courseRoutePath={course.svgPath}
         onSelectZone={onSelectZone}
         onOpenStampTour={onOpenStampTour}
       />

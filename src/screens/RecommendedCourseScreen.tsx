@@ -2,10 +2,11 @@ import React from 'react';
 import { ParkMapCanvas } from '../components/ParkMapCanvas';
 import { TopBrandBar } from '../components/TopBrandBar';
 import {
-  COMPANION_COURSE_COPY,
   CompanionType,
   DURATION_LABELS,
   DurationType,
+  getRecommendedCourse,
+  ZONES,
 } from '../data/parkData';
 
 interface RecommendedCourseScreenProps {
@@ -21,8 +22,9 @@ export const RecommendedCourseScreen: React.FC<RecommendedCourseScreenProps> = (
   onStartTour,
   onGoSplash,
 }) => {
-  const copy = COMPANION_COURSE_COPY[companion] || COMPANION_COURSE_COPY.family;
+  const course = getRecommendedCourse(companion, duration);
   const durationLabel = DURATION_LABELS[duration] || DURATION_LABELS['1h'];
+  const routeText = course.routeOrder.map((id) => ZONES[id]?.title).filter(Boolean).join(' → ');
 
   return (
     <div className="min-h-screen md:min-h-[844px] w-full flex flex-col justify-between bg-light-surface">
@@ -37,7 +39,11 @@ export const RecommendedCourseScreen: React.FC<RecommendedCourseScreenProps> = (
       />
 
       {/* Top Illustrated Park Map */}
-      <ParkMapCanvas mode="preview" onSkipToMap={onStartTour} />
+      <ParkMapCanvas
+        mode="preview"
+        courseRoutePath={course.svgPath}
+        onSkipToMap={onStartTour}
+      />
 
       {/* Bottom Personalized Recommendation & Orange Start CTA */}
       <section className="w-full px-page-margin py-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md bg-light-surface">
@@ -48,12 +54,15 @@ export const RecommendedCourseScreen: React.FC<RecommendedCourseScreenProps> = (
             </span>
           </div>
           <h1 className="font-headline text-headline-lg text-light-primary text-balance">
-            {copy.titleLines[0]}
+            {course.titleLines[0]}
             <br />
-            {copy.titleLines[1]}
+            {course.titleLines[1]}
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            {copy.desc}
+            {course.desc}
+          </p>
+          <p className="font-label text-label-sm text-light-primary">
+            추천 동선 · {routeText}
           </p>
         </div>
 

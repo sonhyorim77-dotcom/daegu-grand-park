@@ -11,6 +11,7 @@ interface ParkMapCanvasProps {
   selectedZone?: ZoneId;
   activeFilter?: FilterCategory;
   isGuiding?: boolean;
+  courseRoutePath?: string;
   onSelectZone?: (zone: ZoneId) => void;
   onSkipToMap?: () => void;
   onOpenStampTour?: () => void;
@@ -31,6 +32,7 @@ export const ParkMapCanvas: React.FC<ParkMapCanvasProps> = ({
   selectedZone = 'green',
   activeFilter = 'all',
   isGuiding = false,
+  courseRoutePath = 'M195 402 L195 326 C248 324, 282 294, 288 242 C292 204, 290 176, 272 146 C254 124, 232 114, 195 112 C164 112, 146 124, 128 118 C116 112, 108 106, 98 100',
   onSelectZone,
   onSkipToMap,
   onOpenStampTour,
@@ -85,7 +87,7 @@ export const ParkMapCanvas: React.FC<ParkMapCanvasProps> = ({
         aria-label="입구에서 웰컴센터, 그린밸리, 블루밸리, 레드밸리로 이어지는 주황색 점선 산책 코스"
       >
         <path
-          d="M195 402 L195 326 C248 324, 282 294, 288 242 C292 204, 290 176, 272 146 C254 124, 232 114, 195 112 C164 112, 146 124, 128 118 C116 112, 108 106, 98 100"
+          d={courseRoutePath}
           fill="none"
           stroke="#ED8739"
           strokeWidth="4.5"
@@ -291,14 +293,8 @@ export const ParkMapCanvas: React.FC<ParkMapCanvasProps> = ({
         <span className="font-title text-body-sm font-bold">입구</span>
       </div>
 
-      {/* Bottom Pills */}
-      {mode === 'preview' ? (
-        <div className="absolute bottom-gutter-sm left-gutter-md px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
-          <span className="font-label text-label-sm text-light-on-surface-variant">
-            조성계획도 참고 · 수업용 가상 안내도
-          </span>
-        </div>
-      ) : (
+      {/* Bottom Pills (interactive mode only) */}
+      {mode === 'interactive' && (
         <>
           <div className="absolute bottom-gutter-sm left-gutter-md px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-xs">
             <span className="w-2 h-2 rounded-full bg-light-primary" />
