@@ -124,7 +124,7 @@ export const ParkMapCanvas: React.FC<ParkMapCanvasProps> = ({
           className={pinClass('red', ZONES.red.category, 'top-gutter-md left-gutter-md text-center')}
         >
           <span className="flex items-center justify-center gap-gutter-xs">
-            <span className="w-2 h-2 rounded-full bg-accent" />
+            <span className="w-2 h-2 rounded-full bg-red-500" />
             <span className={titleClass('red')}>레드밸리</span>
           </span>
           <span className="block font-label text-label-sm text-light-on-surface-variant">맹수류</span>
@@ -132,7 +132,7 @@ export const ParkMapCanvas: React.FC<ParkMapCanvasProps> = ({
       ) : (
         <div className={pinClass('red', ZONES.red.category, 'top-gutter-md left-gutter-md text-center')}>
           <div className="flex items-center justify-center gap-gutter-xs">
-            <span className="w-2 h-2 rounded-full bg-accent" />
+            <span className="w-2 h-2 rounded-full bg-red-500" />
             <span className={titleClass('red')}>레드밸리</span>
           </div>
           <span className="block font-label text-label-sm text-light-on-surface-variant">맹수류</span>
@@ -274,14 +274,14 @@ export const ParkMapCanvas: React.FC<ParkMapCanvasProps> = ({
         <button
           type="button"
           onClick={() => onSelectZone?.('welcome')}
-          className={`absolute top-80 left-36 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary shadow-sm transition-transform duration-state-change ease-state-change hover:scale-105 cursor-pointer ${
-            selectedZone === 'welcome' ? 'ring-2 ring-accent ring-offset-1' : ''
+          className={`absolute top-80 left-36 px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent shadow-sm transition-transform duration-state-change ease-state-change hover:scale-105 cursor-pointer ${
+            selectedZone === 'welcome' ? 'ring-2 ring-light-primary ring-offset-1' : ''
           } ${isDimmed('rest') ? 'opacity-40' : ''}`}
         >
           <span className="font-title text-body-sm font-bold">웰컴센터</span>
         </button>
       ) : (
-        <div className="absolute top-80 left-36 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary shadow-sm">
+        <div className="absolute top-80 left-36 px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent shadow-sm">
           <span className="font-title text-body-sm font-bold">웰컴센터</span>
         </div>
       )}
