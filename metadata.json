@@ -1,0 +1,6 @@
+{
+  "name": "대구대공원 산책 안내",
+  "description": "함께 머무는 곳, 대구대공원 맞춤형 산책 코스 및 밸리 스탬프 투어 모바일 웹 안내",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
