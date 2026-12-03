@@ -549,10 +549,10 @@ export const STAMP_ZONES: StampZone[] = [
     label: '웰컴센터',
     collectedBgClass: 'bg-accent-soft',
     collectedBorderClass: 'border-2 border-accent',
-    collectedIconBgClass: 'bg-accent text-on-accent',
-    collectedTextClass: 'text-light-on-surface',
-    collectedStatusClass: 'text-on-accent',
-    pendingIconBgClass: 'bg-accent-soft text-on-accent',
+    collectedIconBgClass: 'bg-accent text-white',
+    collectedTextClass: 'text-orange-950',
+    collectedStatusClass: 'text-orange-700',
+    pendingIconBgClass: 'bg-accent-soft text-accent',
   },
   {
     id: 'green',
@@ -582,6 +582,6 @@ export const STAMP_ZONES: StampZone[] = [
     collectedIconBgClass: 'bg-red-500 text-white',
     collectedTextClass: 'text-red-900',
     collectedStatusClass: 'text-red-600',
-    pendingIconBgClass: 'bg-red-50 text-red-600',
+    pendingIconBgClass: 'bg-red-100 text-red-600',
   },
 ];
